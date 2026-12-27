@@ -65,9 +65,27 @@ function creerLignePanier(ligne: LignePanier): HTMLLIElement {
   return li;
 }
 
-function afficherCatalogue(): void {
-  zoneCatalogue.replaceChildren(...catalogue.map(creerCarte));
+function produitsAffiches(): Produit[] {
+  const texte = champRecherche.value.trim().toLowerCase();
+  const categorie = filtreCategorie.value;
+  return catalogue.filter((p) => {
+    const bonneCategorie = categorie === "toutes" || p.categorie === categorie;
+    const bonNom = p.nom.toLowerCase().includes(texte);
+    return bonneCategorie && bonNom;
+  });
 }
+
+function afficherCatalogue(): void {
+  const produits = produitsAffiches();
+  if (produits.length === 0) {
+    zoneCatalogue.textContent = "Aucun produit ne correspond à votre recherche.";
+    return;
+  }
+  zoneCatalogue.replaceChildren(...produits.map(creerCarte));
+}
+
+champRecherche.addEventListener("input", afficherCatalogue);
+filtreCategorie.addEventListener("change", afficherCatalogue);
 
 function afficherPanier(): void {
   listePanier.replaceChildren(...panier.map(creerLignePanier));
