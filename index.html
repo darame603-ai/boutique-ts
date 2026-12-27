@@ -33,15 +33,23 @@
         <div id="catalogue" class="grille"></div>
       </section>
 
-      <aside class="panier">
-       
+<aside class="panier">
   <h2>Mon panier</h2>
-  <p id="panier-vide">Votre panier est vide.</p>   <!-- nouveau -->
+  <p id="panier-vide">Votre panier est vide.</p>
   <ul id="lignes-panier"></ul>
-  <p class="total">Total : <strong id="total">0 F CFA</strong></p>
-  <button type="button" id="vider">Vider le panier</button>   <!-- nouveau -->
+
+  <form id="form-promo">
+    <input type="text" id="code-promo" placeholder="Code promo" />
+    <button type="submit">Appliquer</button>
+  </form>
+  <p id="message-promo"></p>
+
+  <p>Sous-total : <strong id="sous-total"></strong></p>
+  <p>Remise : <strong id="remise"></strong></p>
+  <p>Livraison : <strong id="livraison"></strong></p>
+  <p class="total">Total : <strong id="total"></strong></p>
+  <button type="button" id="vider">Vider le panier</button>
 </aside>
-      </aside>
     </main>
 
     <script type="module" src="/src/main.ts"></script>
