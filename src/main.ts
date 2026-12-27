@@ -1,6 +1,6 @@
 import "./style.css";
 import { catalogue } from "./catalogue.ts";
-import { estTri, formatPrix, trierProduits } from "./outils.ts";
+import { estTri, formatPrix, panierVersTexte, texteVersPanier, trierProduits } from "./outils.ts";
 import { ajouterAuPanier, changerQuantite, codeValide, nombreArticles, quantiteDans, resumeCommande, retirerDuPanier } from "./panier.ts";
 import type { LignePanier, Produit, Tri } from "./types.ts";
 
@@ -21,7 +21,8 @@ const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
 const messageVide = trouver<HTMLParagraphElement>("#panier-vide");
 const boutonVider = trouver<HTMLButtonElement>("#vider");
 
-let panier: LignePanier[] = [];
+const CLE_STOCKAGE = "boutique-panier";
+let panier: LignePanier[] = texteVersPanier(localStorage.getItem(CLE_STOCKAGE), catalogue);
 const champTri = trouver<HTMLSelectElement>("#tri");
 let tri: Tri = "aucun";
 const zoneSousTotal = trouver<HTMLElement>("#sous-total");
@@ -143,6 +144,7 @@ zoneTotal.textContent = formatPrix(resume.total);
     messageVide.hidden = panier.length > 0;
   boutonVider.disabled = panier.length === 0;
     afficherCatalogue();
+    localStorage.setItem(CLE_STOCKAGE, panierVersTexte(panier));
 }
 
 afficherCatalogue();
